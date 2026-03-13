@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Someone Special ❤️</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+font-family:Arial;
+overflow:hidden;
+}
+
+.box{
+width:420px;
+min-height:420px;
+background:white;
+border-radius:20px;
+text-align:center;
+padding:20px;
+position:relative;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+overflow-y:auto;
+}
+
+.box img{
+width:200px;
+border-radius:10px;
+margin-top:10px;
+}
+
+h2{
+color:#ff3b6f;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+}
+
+#yes{
+background:#28a745;
+color:white;
+}
+
+#no{
+background:#ff4d4d;
+color:white;
+position:absolute;
+}
+
+#celebration,#benefits,#pointsPage{
+display:none;
+}
+
+.hearts{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+font-size:24px;
+animation:float 4s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- PROPOSAL PAGE -->
+
+<div class="box" id="proposalBox">
+
+<img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+
+<h2>Will You Be My Wife? bongu ji! 💍❤️</h2>
+
+<button id="yes">YES ❤️</button>
+<button id="no">NO</button>
+
+</div>
+
+
+<!-- CELEBRATION PAGE -->
+
+<div class="box" id="celebration">
+
+<img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+
+<h2>YAYYYY!!! ❤️</h2>
+<h2>Now u r my official  majj🐄</h2>
+
+<p style="font-size:22px;">
+Love You Forever Motu Chain❤️ <br>
+You Are My Happiness Gugla seth💕 <br>
+My Future Wife tingu ji 😘
+</p>
+
+<button onclick="showBenefits()">What You Will Get With Me heheheh ❤️</button>
+
+</div>
+
+
+<!-- BENEFITS PAGE -->
+
+<div class="box" id="benefits">
+
+<h2>What You Will Get With Me In Life huhahah ❤️</h2>
+
+<button onclick="showList()">Click To See 😌😎</button>
+
+</div>
+
+
+<!-- FINAL POINTS PAGE -->
+
+<div class="box" id="pointsPage">
+
+<h2>10 Things You Will Get With Me 😄😎</h2>
+
+<p>
+
+1. Daily small fights for no reason 😂 heeeeheee<br><br>
+2. Stealing your food always 🍟 only tasty one<br><br>
+3. Annoying you every morning 😜 night also <br><br>
+4. Random late night talks 🌙 if we both didnt sleep😂😂<br><br>
+5. Watching movies together 🎬 ahn ahn😜<br><br>
+6. Making fun of each other 🤭 only urs basically😂<br><br>
+7. Serious talks about our future ❤️ i am very serious as usual<br><br>
+8. The love which nobody can give you 💖 fact and i will proove this❤️❤️ <br><br>
+9. Loyalty that I surrender only to you 🤍 u know that hehehe <br><br>
+10. The best decision to make your life enjoyable 💍 syane ho hi gye vdia decission leke❤️❤️
+
+</p>
+
+<h3 style="color:#ff3b6f;">And this is just the beginning of our story MotuChain</h3>
+
+</div>
+
+
+<div class="hearts" id="hearts"></div>
+
+
+<script>
+
+const box=document.getElementById("proposalBox")
+const noBtn=document.getElementById("no")
+
+noBtn.addEventListener("mouseover",()=>{
+
+const maxX=box.clientWidth-80
+const maxY=box.clientHeight-40
+
+const x=Math.random()*maxX
+const y=Math.random()*maxY
+
+noBtn.style.left=x+"px"
+noBtn.style.top=y+"px"
+
+})
+
+document.getElementById("yes").onclick=()=>{
+
+box.style.display="none"
+document.getElementById("celebration").style.display="block"
+
+startHearts()
+
+}
+
+function startHearts(){
+
+const hearts=document.getElementById("hearts")
+
+setInterval(()=>{
+
+const heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"%"
+
+hearts.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},4000)
+
+},200)
+
+}
+
+function showBenefits(){
+
+document.getElementById("celebration").style.display="none"
+document.getElementById("benefits").style.display="block"
+
+}
+
+function showList(){
+
+document.getElementById("benefits").style.display="none"
+document.getElementById("pointsPage").style.display="block"
+
+}
+
+</script>
+
+</body>
+</html>
